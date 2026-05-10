@@ -141,19 +141,9 @@ body{width:1200px;height:900px;overflow:hidden;background:#06060c;font-family:'S
 .t-screen .forma-site{font-size:7px;}
 .p-screen .forma-site{font-size:5.5px;}
 
-/* Video — laptop; warm interior grading */
-.forma-site video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.02) saturate(1.12) sepia(.14);}
-
-/* CSS interior bg — tablet + phone */
-@keyframes warmSweep{0%,100%{opacity:.8}50%{opacity:1}}
-.f-bg{position:absolute;inset:0;
-  background:radial-gradient(ellipse 110% 85% at 68% 38%,#2e2820 0%,#221c16 45%,#131009 90%);}
-.f-bg::before{content:'';position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 52% 58% at 86% 10%,rgba(245,215,158,.24) 0%,rgba(215,178,115,.1) 42%,transparent 66%),
-    radial-gradient(ellipse 78% 52% at 56% 44%,rgba(195,165,118,.1) 0%,transparent 56%),
-    linear-gradient(to top,rgba(6,5,3,.58) 0%,transparent 42%);
-  animation:warmSweep 5s ease-in-out infinite;}
+/* Video — all devices; warm golden interior grading (sepia+amber) */
+.forma-site video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:brightness(1.05) saturate(.8) sepia(.55) hue-rotate(-8deg);}
 
 /* Overlay — matches actual FORMA hero overlay (dark top+bottom+left) */
 .f-ov{position:absolute;inset:0;z-index:1;
@@ -347,7 +337,7 @@ body{width:1200px;height:900px;overflow:hidden;background:#06060c;font-family:'S
           <div class="t-top"><div class="t-cam"></div></div>
           <div class="t-screen">
             <div class="forma-site">
-              <div class="f-bg"></div>
+              <video autoplay muted loop playsinline><source src="assets/hero.mp4" type="video/mp4"></video>
               <div class="f-ov"></div>
               <div class="f-ui">
                 <div class="f-nav"><div class="f-logo">Forma</div><div class="f-navlinks"><span class="f-nl">Услуги</span><span class="f-nl">Проекты</span><span class="f-ncta">Расчёт</span></div></div>
@@ -375,7 +365,7 @@ body{width:1200px;height:900px;overflow:hidden;background:#06060c;font-family:'S
           <div class="p-notch"><div class="p-pill"></div></div>
           <div class="p-screen">
             <div class="forma-site">
-              <div class="f-bg"></div>
+              <video autoplay muted loop playsinline><source src="assets/hero.mp4" type="video/mp4"></video>
               <div class="f-ov"></div>
               <div class="f-ui">
                 <div class="f-nav"><div class="f-logo">Forma</div><div class="f-navlinks"><span class="f-ncta">Расчёт</span></div></div>
