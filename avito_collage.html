@@ -136,47 +136,58 @@ body{width:1200px;height:900px;overflow:hidden;background:#06060c;font-family:'S
    Container-based scaling: font-size set on .forma-site,
    all internals use em units.
 ═══════════════════════════════════════ */
-.forma-site{position:relative;width:100%;height:100%;overflow:hidden;background:#2a1c0a;}
+.forma-site{position:relative;width:100%;height:100%;overflow:hidden;background:#1e1a16;}
 .bscreen .forma-site{font-size:10px;}
 .t-screen .forma-site{font-size:7px;}
 .p-screen .forma-site{font-size:5.5px;}
 
-/* CSS renovation background — warm parquet/concrete/luxury interior */
-@keyframes warmSweep{0%,100%{opacity:.7}50%{opacity:1}}
-.f-bg{position:absolute;inset:0;overflow:hidden;
-  background:linear-gradient(160deg,rgba(60,42,20,.98) 0%,rgba(40,28,12,.97) 35%,rgba(52,36,16,.98) 65%,rgba(34,24,10,.99) 100%);}
-/* Parquet / wood planks pattern */
+/* Video — laptop; warm interior grading */
+.forma-site video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.02) saturate(1.12) sepia(.14);}
+
+/* CSS interior bg — tablet + phone */
+@keyframes warmSweep{0%,100%{opacity:.8}50%{opacity:1}}
+.f-bg{position:absolute;inset:0;
+  background:radial-gradient(ellipse 110% 85% at 68% 38%,#2e2820 0%,#221c16 45%,#131009 90%);}
 .f-bg::before{content:'';position:absolute;inset:0;
-  background-image:
-    repeating-linear-gradient(90deg,rgba(196,151,90,.04) 0px,rgba(196,151,90,.02) 1px,transparent 1px,transparent 18%),
-    repeating-linear-gradient(0deg,rgba(196,151,90,.03) 0px,transparent 1px,transparent 32%);
-  background-size:18% 32%;}
-/* Warm spotlight from top-right (window light) */
-.f-bg::after{content:'';position:absolute;inset:0;
   background:
-    radial-gradient(ellipse 65% 55% at 78% 22%, rgba(220,170,80,.22) 0%,transparent 60%),
-    radial-gradient(ellipse 40% 35% at 15% 70%, rgba(160,100,30,.1) 0%,transparent 55%);
+    radial-gradient(ellipse 52% 58% at 86% 10%,rgba(245,215,158,.24) 0%,rgba(215,178,115,.1) 42%,transparent 66%),
+    radial-gradient(ellipse 78% 52% at 56% 44%,rgba(195,165,118,.1) 0%,transparent 56%),
+    linear-gradient(to top,rgba(6,5,3,.58) 0%,transparent 42%);
   animation:warmSweep 5s ease-in-out infinite;}
+
+/* Overlay — matches actual FORMA hero overlay (dark top+bottom+left) */
 .f-ov{position:absolute;inset:0;z-index:1;
-  background:linear-gradient(to top,rgba(12,10,8,.92) 0%,rgba(12,10,8,.38) 22%,transparent 48%);}
+  background:
+    linear-gradient(to bottom,rgba(20,16,12,.45) 0%,transparent 25%,transparent 55%,rgba(20,16,12,.74) 100%),
+    linear-gradient(to right,rgba(20,16,12,.55) 0%,rgba(20,16,12,.1) 55%,transparent 100%);}
 .f-ui{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;}
-.f-nav{padding:.6em .8em;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(196,151,90,.1);}
-.f-logo{font-family:Georgia,serif;font-size:1em;letter-spacing:.13em;color:rgba(242,234,224,.88);}
-.f-navlinks{display:flex;gap:.5em;align-items:center;}
-.f-nl{font-size:.7em;color:rgba(242,234,224,.32);letter-spacing:.06em;text-transform:uppercase;}
-.f-ncta{font-size:.7em;color:#c4975a;border:1px solid rgba(196,151,90,.4);padding:.2em .5em;border-radius:1px;letter-spacing:.06em;text-transform:uppercase;}
+
+/* Nav — transparent, no border (like the original) */
+.f-nav{padding:.6em .8em;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;}
+.f-logo{font-family:Georgia,serif;font-size:1.05em;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,234,224,.92);}
+.f-navlinks{display:flex;gap:.55em;align-items:center;}
+.f-nl{font-size:.66em;color:rgba(242,234,224,.52);letter-spacing:.06em;}
+/* CTA — underline style (original uses border-bottom, not full border) */
+.f-ncta{font-size:.66em;color:rgba(242,234,224,.88);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid rgba(196,151,90,.65);padding-bottom:.06em;}
+
 .f-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:.6em .8em;}
-.f-pretag{display:flex;align-items:center;gap:.5em;font-size:.65em;color:rgba(196,151,90,.62);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.4em;}
-.f-pretag::before{content:'';width:1em;height:1px;background:rgba(196,151,90,.5);flex-shrink:0;}
-.f-h1{font-family:Georgia,serif;font-size:2.2em;font-weight:400;color:rgba(242,234,224,.97);line-height:1.2;margin-bottom:.3em;}
-.f-h1 em{font-style:italic;color:#d8b880;}
-.f-sub{font-size:.7em;color:rgba(242,234,224,.38);line-height:1.6;margin-bottom:.4em;}
-.f-cta{display:inline-flex;background:linear-gradient(90deg,#c4975a,#d8b070,#c4975a);background-size:200% auto;animation:shimmer 3s linear infinite;color:#18120a;font-size:.7em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3em .7em;border-radius:2px;}
-.f-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(196,151,90,.14);background:rgba(12,10,8,.65);flex-shrink:0;}
-.f-st{text-align:center;padding:.3em .1em;border-right:1px solid rgba(196,151,90,.08);}
+/* Tag — line + text (matches hero__tag) */
+.f-pretag{display:flex;align-items:center;gap:.55em;font-size:.6em;color:rgba(196,151,90,.88);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.5em;}
+.f-pretag::before{content:'';width:1.8em;height:1px;background:#c4975a;flex-shrink:0;}
+/* Headline — large, lightweight, match original font-weight:300 */
+.f-h1{font-family:Georgia,serif;font-size:2.15em;font-weight:300;line-height:.93;letter-spacing:-.02em;color:rgba(242,234,224,.97);margin-bottom:.35em;}
+.f-h1 em{font-style:italic;font-weight:300;color:#d8b880;}
+.f-sub{font-size:.67em;color:rgba(242,234,224,.48);line-height:1.75;margin-bottom:.5em;}
+/* Buttons — rectangle, solid bronze (no shimmer/pill) */
+.f-btns{display:flex;align-items:center;gap:.4em;flex-wrap:wrap;}
+.f-cta{display:inline-flex;align-items:center;gap:.35em;background:#c4975a;color:#1e1a16;font-size:.67em;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.32em .75em;}
+.f-cta2{display:inline-flex;background:transparent;color:rgba(242,234,224,.7);font-size:.67em;letter-spacing:.08em;border:1px solid rgba(242,234,224,.22);padding:.3em .65em;}
+/* Stats bar — glass, dark, matches original */
+.f-stats{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(20,16,12,.68);backdrop-filter:blur(14px);border-top:1px solid rgba(196,151,90,.2);flex-shrink:0;}
+.f-st{text-align:center;padding:.28em .1em;border-right:1px solid rgba(196,151,90,.1);}
 .f-st:last-child{border-right:none;}
-.f-sn{font-family:Georgia,serif;font-size:1.5em;color:#c4975a;line-height:1;}
-.f-sl{font-size:.55em;letter-spacing:.07em;text-transform:uppercase;color:rgba(242,234,224,.26);margin-top:.1em;}
+.f-sn{font-family:Georgia,serif;font-size:1.45em;font-weight:400;color:rgba(242,234,224,.92);line-height:1;}
+.f-sl{font-size:.52em;letter-spacing:.08em;text-transform:uppercase;color:rgba(196,151,90,.7);margin-top:.1em;}
 
 /* ═══════════════════════════════════════
    СМОЛИН — site content
@@ -309,17 +320,17 @@ body{width:1200px;height:900px;overflow:hidden;background:#06060c;font-family:'S
             <video autoplay muted loop playsinline><source src="assets/hero.mp4" type="video/mp4"></video>
             <div class="f-ov"></div>
             <div class="f-ui">
-              <div class="f-nav"><div class="f-logo">F O R M A</div><div class="f-navlinks"><span class="f-nl">Услуги</span><span class="f-nl">Проекты</span><span class="f-nl">Контакты</span><span class="f-ncta">Получить расчёт</span></div></div>
+              <div class="f-nav"><div class="f-logo">Forma</div><div class="f-navlinks"><span class="f-nl">Преимущества</span><span class="f-nl">Услуги</span><span class="f-nl">Проекты</span><span class="f-nl">FAQ</span><span class="f-ncta">Получить расчёт</span></div></div>
               <div class="f-body">
                 <div class="f-pretag">Ремонт под ключ · Москва · С 2016 года</div>
-                <div class="f-h1">Ваш ремонт —<br><em>каким он должен быть</em></div>
-                <div class="f-sub">Фиксированная смета. Чёткие сроки.<br>Авторский надзор на каждом этапе.</div>
-                <div class="f-cta">Получить расчёт →</div>
+                <div class="f-h1">Ваш<br>ремонт —<br><em>каким он</em><br><em>должен быть</em></div>
+                <div class="f-sub">Фиксированная смета. Чёткие сроки.<br>Авторский надзор на каждом этапе.<br>Результат — без компромиссов.</div>
+                <div class="f-btns"><div class="f-cta">Получить расчёт →</div><div class="f-cta2">Рассчитать стоимость</div></div>
               </div>
               <div class="f-stats">
-                <div class="f-st"><div class="f-sn">200+</div><div class="f-sl">объектов</div></div>
-                <div class="f-st"><div class="f-sn">8 лет</div><div class="f-sl">рынок</div></div>
-                <div class="f-st"><div class="f-sn">100%</div><div class="f-sl">договор</div></div>
+                <div class="f-st"><div class="f-sn">200+</div><div class="f-sl">объектов сдано</div></div>
+                <div class="f-st"><div class="f-sn">8 лет</div><div class="f-sl">на рынке</div></div>
+                <div class="f-st"><div class="f-sn">100%</div><div class="f-sl">по договору</div></div>
                 <div class="f-st"><div class="f-sn">2 года</div><div class="f-sl">гарантия</div></div>
               </div>
             </div>
@@ -339,14 +350,19 @@ body{width:1200px;height:900px;overflow:hidden;background:#06060c;font-family:'S
               <div class="f-bg"></div>
               <div class="f-ov"></div>
               <div class="f-ui">
-                <div class="f-nav"><div class="f-logo">F O R M A</div><div class="f-navlinks"><span class="f-ncta">Расчёт</span></div></div>
+                <div class="f-nav"><div class="f-logo">Forma</div><div class="f-navlinks"><span class="f-nl">Услуги</span><span class="f-nl">Проекты</span><span class="f-ncta">Расчёт</span></div></div>
                 <div class="f-body">
-                  <div class="f-pretag">Ремонт · С 2016</div>
-                  <div class="f-h1">Ваш ремонт —<br><em>каким он должен быть</em></div>
+                  <div class="f-pretag">Ремонт · Москва · С 2016</div>
+                  <div class="f-h1">Ваш ремонт —<br><em>каким он</em><br><em>должен быть</em></div>
                   <div class="f-sub">Фиксированная смета. Авторский надзор.</div>
-                  <div class="f-cta">Расчёт →</div>
+                  <div class="f-btns"><div class="f-cta">Расчёт →</div></div>
                 </div>
-                <div class="f-stats"><div class="f-st"><div class="f-sn">200+</div></div><div class="f-st"><div class="f-sn">8 лет</div></div><div class="f-st"><div class="f-sn">100%</div></div><div class="f-st"><div class="f-sn">2 г.</div></div></div>
+                <div class="f-stats">
+                  <div class="f-st"><div class="f-sn">200+</div><div class="f-sl">объектов</div></div>
+                  <div class="f-st"><div class="f-sn">8 лет</div><div class="f-sl">рынок</div></div>
+                  <div class="f-st"><div class="f-sn">100%</div><div class="f-sl">договор</div></div>
+                  <div class="f-st"><div class="f-sn">2 г.</div><div class="f-sl">гарантия</div></div>
+                </div>
               </div>
             </div>
           </div>
@@ -362,12 +378,17 @@ body{width:1200px;height:900px;overflow:hidden;background:#06060c;font-family:'S
               <div class="f-bg"></div>
               <div class="f-ov"></div>
               <div class="f-ui">
-                <div class="f-nav"><div class="f-logo">FORMA</div></div>
+                <div class="f-nav"><div class="f-logo">Forma</div><div class="f-navlinks"><span class="f-ncta">Расчёт</span></div></div>
                 <div class="f-body">
-                  <div class="f-h1">Ваш ремонт —<br><em>каким</em></div>
-                  <div class="f-cta">Расчёт →</div>
+                  <div class="f-pretag">Ремонт · С 2016</div>
+                  <div class="f-h1">Ваш<br>ремонт —<br><em>каким он</em><br><em>должен быть</em></div>
+                  <div class="f-btns"><div class="f-cta">Расчёт →</div></div>
                 </div>
-                <div class="f-stats"><div class="f-st"><div class="f-sn">200+</div></div><div class="f-st"><div class="f-sn">8 л.</div></div><div class="f-st"><div class="f-sn">2 г.</div></div></div>
+                <div class="f-stats">
+                  <div class="f-st"><div class="f-sn">200+</div><div class="f-sl">объектов</div></div>
+                  <div class="f-st"><div class="f-sn">8 л.</div><div class="f-sl">рынок</div></div>
+                  <div class="f-st"><div class="f-sn">2 г.</div><div class="f-sl">гарантия</div></div>
+                </div>
               </div>
             </div>
           </div>
