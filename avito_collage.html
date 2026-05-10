@@ -141,9 +141,36 @@ body{width:1200px;height:900px;overflow:hidden;background:#06060c;font-family:'S
 .t-screen .forma-site{font-size:7px;}
 .p-screen .forma-site{font-size:5.5px;}
 
-/* Video — all devices; warm golden interior grading (sepia+amber) */
-.forma-site video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  filter:brightness(1.05) saturate(.8) sepia(.55) hue-rotate(-8deg);}
+/* Room CSS — walls, floor, window light (no video for FORMA) */
+.f-room{position:absolute;inset:0;background:#0f0d09;}
+/* Room planes: ceiling → wall → floor gradient */
+.f-room::before{content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,
+      #1a1610 0%,   /* ceiling */
+      #272118 12%,  /* upper wall */
+      #2e2820 44%,  /* main wall — warmest/lightest */
+      #1e1a14 63%,  /* floor transition */
+      #0b0906 100%  /* floor */
+    );
+}
+/* Window + ambient light spill */
+.f-room::after{content:'';position:absolute;inset:0;
+  background:
+    /* Bright window rectangle – right side */
+    radial-gradient(ellipse 16% 50% at 84% 24%,rgba(255,248,215,.65) 0%,rgba(245,228,178,.38) 12%,rgba(225,198,138,.14) 35%,transparent 58%),
+    /* Horizontal sill light band */
+    radial-gradient(ellipse 28% 10% at 82% 43%,rgba(235,210,155,.22) 0%,transparent 55%),
+    /* Large ambient fill across wall from window */
+    radial-gradient(ellipse 62% 62% at 70% 30%,rgba(185,155,105,.17) 0%,transparent 64%),
+    /* Left shadow */
+    linear-gradient(to right,rgba(0,0,0,.52) 0%,rgba(0,0,0,.12) 28%,transparent 48%),
+    /* Subtle floor-wall seam */
+    linear-gradient(transparent 61%,rgba(196,151,90,.055) 62.5%,transparent 64%);
+  animation:warmSweep 5s ease-in-out infinite;}
+/* Thin window frame line */
+.f-wframe{position:absolute;right:12%;top:7%;width:17%;height:52%;
+  border:1px solid rgba(196,151,90,.13);pointer-events:none;}
 
 /* Overlay — matches actual FORMA hero overlay (dark top+bottom+left) */
 .f-ov{position:absolute;inset:0;z-index:1;
@@ -307,7 +334,7 @@ body{width:1200px;height:900px;overflow:hidden;background:#06060c;font-family:'S
         <div class="bbar"><div class="bd bdr"></div><div class="bd bdy"></div><div class="bd bdg"></div><div class="burl"><span>forma-remont.ru</span></div></div>
         <div class="bscreen">
           <div class="forma-site">
-            <video autoplay muted loop playsinline><source src="assets/hero.mp4" type="video/mp4"></video>
+            <div class="f-room"><div class="f-wframe"></div></div>
             <div class="f-ov"></div>
             <div class="f-ui">
               <div class="f-nav"><div class="f-logo">Forma</div><div class="f-navlinks"><span class="f-nl">Преимущества</span><span class="f-nl">Услуги</span><span class="f-nl">Проекты</span><span class="f-nl">FAQ</span><span class="f-ncta">Получить расчёт</span></div></div>
