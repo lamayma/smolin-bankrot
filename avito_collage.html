@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;text-decoration:none;}
+
+@keyframes carouselFade{0%,28%{opacity:1}33%,95%{opacity:0}100%{opacity:0}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes livePulse{0%,100%{box-shadow:0 0 5px #3ca05a}50%{box-shadow:0 0 12px #3ca05a,0 0 24px rgba(60,160,90,.3)}}
+@keyframes dotBlink{0%,100%{opacity:1}45%,55%{opacity:.15}}
+@keyframes barA{0%,100%{height:45%}25%{height:88%}50%{height:32%}75%{height:74%}}
+@keyframes barB{0%,100%{height:80%}25%{height:38%}50%{height:96%}75%{height:52%}}
+@keyframes barC{0%,100%{height:55%}25%{height:72%}50%{height:28%}75%{height:100%}}
+@keyframes barD{0%,100%{height:100%}25%{height:48%}50%{height:76%}75%{height:40%}}
+@keyframes barE{0%,100%{height:68%}25%{height:30%}50%{height:92%}75%{height:60%}}
+@keyframes scanScroll{to{background-position:0 4px}}
+@keyframes hudScan{0%{top:-2px}100%{top:100%}}
+@keyframes classified{0%,40%,60%,100%{opacity:.25}48%,52%{opacity:.06}}
+@keyframes hdrLine{0%,100%{opacity:.35}50%{opacity:.75}}
+
+/* ═══ BASE ═══ */
+body{width:1200px;height:900px;overflow:hidden;background:#06060c;font-family:'Segoe UI',system-ui,sans-serif;position:relative;}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.011) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.011) 1px,transparent 1px);background-size:55px 55px;}
+/* Subtle vignette */
+.bg-grid::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(196,151,90,.04) 0%,transparent 70%);}
+.root{position:relative;z-index:1;display:flex;flex-direction:column;height:900px;}
+
+/* ═══ HEADER ═══ */
+.hdr{height:52px;flex-shrink:0;padding:0 28px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(6,6,12,.6);backdrop-filter:blur(4px);}
+.hdr-badge{font-size:6.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(196,151,90,.6);border:1px solid rgba(196,151,90,.2);padding:2px 8px;border-radius:20px;flex-shrink:0;}
+.hdr-title{font-family:Georgia,serif;font-size:19px;font-weight:400;color:rgba(255,255,255,.9);white-space:nowrap;}
+.hdr-title em{font-style:italic;color:#c4975a;}
+.hdr-sep{flex:1;height:1px;background:linear-gradient(90deg,rgba(196,151,90,.45),rgba(60,160,90,.25),transparent);animation:hdrLine 3.5s ease-in-out infinite;}
+.hdr-nav{display:flex;gap:5px;flex-shrink:0;}
+.hdr-btn{display:inline-flex;align-items:center;gap:5px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:2px;border:1px solid;cursor:pointer;transition:filter .2s;white-space:nowrap;}
+.hdr-btn:hover{filter:brightness(1.35);box-shadow:0 0 10px rgba(255,255,255,.08);}
+.hdr-btn.bf{color:#c4975a;border-color:rgba(196,151,90,.35);background:rgba(196,151,90,.09);}
+.hdr-btn.bs{color:#c88c1c;border-color:rgba(200,140,28,.35);background:rgba(200,140,28,.09);}
+.hdr-btn.bm{color:#4ab870;border-color:rgba(60,160,90,.35);background:rgba(60,160,90,.09);}
+.hdr-btn-dot{width:4px;height:4px;border-radius:50%;flex-shrink:0;}
+.bf .hdr-btn-dot{background:#c4975a;}.bs .hdr-btn-dot{background:#c88c1c;}.bm .hdr-btn-dot{background:#4ab870;}
+
+/* ═══ COLUMNS ═══ */
+.cols{display:flex;flex:1;overflow:hidden;}
+.col{flex:1;min-width:0;overflow:hidden;display:flex;flex-direction:column;padding:10px 11px;gap:6px;border-right:1px solid rgba(255,255,255,.05);position:relative;}
+.col:last-child{border-right:none;}
+/* Colored top accent line per column */
+.col::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;z-index:2;}
+.col:nth-child(1)::before{background:linear-gradient(90deg,transparent,rgba(196,151,90,.55),transparent);}
+.col:nth-child(2)::before{background:linear-gradient(90deg,transparent,rgba(200,140,28,.55),transparent);}
+.col:nth-child(3)::before{background:linear-gradient(90deg,transparent,rgba(60,160,90,.55),transparent);}
+/* Big background number per column */
+.col-num{position:absolute;bottom:62px;right:6px;font-family:Georgia,serif;font-size:120px;font-weight:700;line-height:1;pointer-events:none;z-index:0;user-select:none;letter-spacing:-.02em;}
+.col:nth-child(1) .col-num{color:rgba(196,151,90,.13);}
+.col:nth-child(2) .col-num{color:rgba(200,140,28,.13);}
+.col:nth-child(3) .col-num{color:rgba(60,160,90,.13);}
+/* Bottom glow */
+.col::after{content:'';position:absolute;bottom:58px;left:0;right:0;height:260px;pointer-events:none;z-index:0;}
+.col:nth-child(1)::after{background:radial-gradient(ellipse 90% 55% at 50% 100%,rgba(196,151,90,.11) 0%,transparent 70%);}
+.col:nth-child(2)::after{background:radial-gradient(ellipse 90% 55% at 50% 100%,rgba(200,140,28,.11) 0%,transparent 70%);}
+.col:nth-child(3)::after{background:radial-gradient(ellipse 90% 55% at 50% 100%,rgba(60,160,90,.11) 0%,transparent 70%);}
+/* Make content above pseudo-elements */
+.col-hd,.col-name,.col-tags,.dev-area{position:relative;z-index:1;}
+.col-hd{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.col-n{font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.18);}
+.col-line{flex:1;height:1px;background:rgba(255,255,255,.07);}
+.col-tech{font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.18);}
+.col-name{font-family:Georgia,serif;font-size:13px;font-weight:400;color:rgba(255,255,255,.55);flex-shrink:0;}
+.col:nth-child(1) .col-name em{font-style:italic;color:#c4975a;}
+.col:nth-child(2) .col-name em{font-style:italic;color:#c88c1c;}
+.col:nth-child(3) .col-name em{font-style:italic;color:#4ab870;}
+/* Project tag row */
+.col-tags{display:flex;gap:5px;flex-shrink:0;position:relative;z-index:1;}
+.col-tag{font-size:6px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:20px;}
+.col:nth-child(1) .col-tag{color:#c4975a;background:rgba(196,151,90,.1);border:1px solid rgba(196,151,90,.2);}
+.col:nth-child(2) .col-tag{color:#c88c1c;background:rgba(200,140,28,.1);border:1px solid rgba(200,140,28,.2);}
+.col:nth-child(3) .col-tag{color:#4ab870;background:rgba(60,160,90,.1);border:1px solid rgba(60,160,90,.2);}
+
+/* ═══ DEVICE AREA ═══ */
+.dev-area{flex:1;display:flex;flex-direction:column;gap:7px;min-height:0;position:relative;z-index:1;}
+
+/* ═══ LAPTOP ═══ */
+.laptop{flex:0 0 55%;display:flex;flex-direction:column;min-height:0;}
+.laptop-screen{flex:1;border-radius:6px 6px 0 0;border:1px solid rgba(255,255,255,.12);overflow:hidden;display:flex;flex-direction:column;min-height:0;}
+.col:nth-child(1) .laptop-screen{border-color:rgba(196,151,90,.32);box-shadow:0 0 40px rgba(196,151,90,.15),0 0 80px rgba(196,151,90,.06),0 16px 50px rgba(0,0,0,.8);}
+.col:nth-child(2) .laptop-screen{border-color:rgba(200,140,28,.32);box-shadow:0 0 40px rgba(200,140,28,.15),0 0 80px rgba(200,140,28,.06),0 16px 50px rgba(0,0,0,.8);}
+.col:nth-child(3) .laptop-screen{border-color:rgba(60,160,90,.32);box-shadow:0 0 40px rgba(60,160,90,.15),0 0 80px rgba(60,160,90,.06),0 16px 50px rgba(0,0,0,.8);}
+.laptop-base{height:14px;flex-shrink:0;background:linear-gradient(to bottom,rgba(38,38,38,.9),rgba(20,20,20,.96));border:1px solid rgba(255,255,255,.07);border-top:2px solid rgba(255,255,255,.03);border-radius:0 0 5px 5px;display:flex;align-items:center;justify-content:center;}
+.trackpad{width:28px;height:7px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:1px;}
+/* Device labels with colored dot */
+.dev-lbl{display:flex;align-items:center;justify-content:center;gap:4px;font-size:5.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.2);padding-top:3px;flex-shrink:0;}
+.dev-lbl::before{content:'';width:4px;height:4px;border-radius:50%;flex-shrink:0;}
+.col:nth-child(1) .dev-lbl::before{background:rgba(196,151,90,.5);}
+.col:nth-child(2) .dev-lbl::before{background:rgba(200,140,28,.5);}
+.col:nth-child(3) .dev-lbl::before{background:rgba(60,160,90,.5);}
+
+/* ═══ BROWSER BAR ═══ */
+.bbar{height:20px;min-height:20px;flex-shrink:0;display:flex;align-items:center;padding:0 8px;gap:4px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);}
+.bd{width:5.5px;height:5.5px;border-radius:50%;}
+.bdr{background:#ff5f57;}.bdy{background:#febc2e;}.bdg{background:#28c840;}
+.burl{flex:1;margin-left:5px;height:11px;border-radius:3px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 6px;}
+.burl span{font-size:6.5px;color:rgba(255,255,255,.22);}
+.bscreen{flex:1;overflow:hidden;position:relative;min-height:0;}
+
+/* ═══ BOTTOM ROW ═══ */
+.dev-bottom{flex:1;display:flex;gap:7px;min-height:0;}
+
+/* ═══ TABLET ═══ */
+.tablet-wrap{flex:0 0 calc(60% - 3.5px);display:flex;flex-direction:column;min-height:0;}
+.tablet{border-radius:8px;border:2px solid rgba(255,255,255,.13);background:#000;overflow:hidden;display:flex;flex-direction:column;flex:1;min-height:0;}
+.col:nth-child(1) .tablet{border-color:rgba(196,151,90,.24);}
+.col:nth-child(2) .tablet{border-color:rgba(200,140,28,.24);}
+.col:nth-child(3) .tablet{border-color:rgba(60,160,90,.24);}
+.t-top{height:6px;flex-shrink:0;background:rgba(255,255,255,.025);display:flex;align-items:center;justify-content:center;}
+.t-cam{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.12);}
+.t-screen{flex:1;overflow:hidden;position:relative;min-height:0;}
+.t-bot{height:5px;flex-shrink:0;background:rgba(255,255,255,.025);display:flex;align-items:center;justify-content:center;}
+.t-btn{width:16px;height:2.5px;border-radius:2px;background:rgba(255,255,255,.12);}
+
+/* ═══ PHONE ═══ */
+.phone-wrap{flex:1;display:flex;flex-direction:column;min-height:0;}
+.phone{border-radius:12px;border:2px solid rgba(255,255,255,.13);background:#000;overflow:hidden;display:flex;flex-direction:column;flex:1;min-height:0;}
+.col:nth-child(1) .phone{border-color:rgba(196,151,90,.26);}
+.col:nth-child(2) .phone{border-color:rgba(200,140,28,.26);}
+.col:nth-child(3) .phone{border-color:rgba(60,160,90,.26);}
+.p-notch{height:7px;flex-shrink:0;background:rgba(255,255,255,.02);display:flex;align-items:center;justify-content:center;}
+.p-pill{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.14);}
+.p-screen{flex:1;overflow:hidden;position:relative;min-height:0;}
+.p-home{height:5px;flex-shrink:0;background:rgba(255,255,255,.02);display:flex;align-items:center;justify-content:center;}
+.p-bar{width:22px;height:2px;border-radius:1px;background:rgba(255,255,255,.2);}
+
+/* ═══════════════════════════════════════
+   FORMA — site content
+   Container-based scaling: font-size set on .forma-site,
+   all internals use em units.
+═══════════════════════════════════════ */
+.forma-site{position:relative;width:100%;height:100%;overflow:hidden;background:#2a1c0a;}
+.bscreen .forma-site{font-size:10px;}
+.t-screen .forma-site{font-size:7px;}
+.p-screen .forma-site{font-size:5.5px;}
+
+/* CSS renovation background — warm parquet/concrete/luxury interior */
+@keyframes warmSweep{0%,100%{opacity:.7}50%{opacity:1}}
+.f-bg{position:absolute;inset:0;overflow:hidden;
+  background:linear-gradient(160deg,rgba(60,42,20,.98) 0%,rgba(40,28,12,.97) 35%,rgba(52,36,16,.98) 65%,rgba(34,24,10,.99) 100%);}
+/* Parquet / wood planks pattern */
+.f-bg::before{content:'';position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(196,151,90,.04) 0px,rgba(196,151,90,.02) 1px,transparent 1px,transparent 18%),
+    repeating-linear-gradient(0deg,rgba(196,151,90,.03) 0px,transparent 1px,transparent 32%);
+  background-size:18% 32%;}
+/* Warm spotlight from top-right (window light) */
+.f-bg::after{content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 65% 55% at 78% 22%, rgba(220,170,80,.22) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 35% at 15% 70%, rgba(160,100,30,.1) 0%,transparent 55%);
+  animation:warmSweep 5s ease-in-out infinite;}
+.f-ov{position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to top,rgba(12,10,8,.92) 0%,rgba(12,10,8,.38) 22%,transparent 48%);}
+.f-ui{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;}
+.f-nav{padding:.6em .8em;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(196,151,90,.1);}
+.f-logo{font-family:Georgia,serif;font-size:1em;letter-spacing:.13em;color:rgba(242,234,224,.88);}
+.f-navlinks{display:flex;gap:.5em;align-items:center;}
+.f-nl{font-size:.7em;color:rgba(242,234,224,.32);letter-spacing:.06em;text-transform:uppercase;}
+.f-ncta{font-size:.7em;color:#c4975a;border:1px solid rgba(196,151,90,.4);padding:.2em .5em;border-radius:1px;letter-spacing:.06em;text-transform:uppercase;}
+.f-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:.6em .8em;}
+.f-pretag{display:flex;align-items:center;gap:.5em;font-size:.65em;color:rgba(196,151,90,.62);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.4em;}
+.f-pretag::before{content:'';width:1em;height:1px;background:rgba(196,151,90,.5);flex-shrink:0;}
+.f-h1{font-family:Georgia,serif;font-size:2.2em;font-weight:400;color:rgba(242,234,224,.97);line-height:1.2;margin-bottom:.3em;}
+.f-h1 em{font-style:italic;color:#d8b880;}
+.f-sub{font-size:.7em;color:rgba(242,234,224,.38);line-height:1.6;margin-bottom:.4em;}
+.f-cta{display:inline-flex;background:linear-gradient(90deg,#c4975a,#d8b070,#c4975a);background-size:200% auto;animation:shimmer 3s linear infinite;color:#18120a;font-size:.7em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3em .7em;border-radius:2px;}
+.f-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(196,151,90,.14);background:rgba(12,10,8,.65);flex-shrink:0;}
+.f-st{text-align:center;padding:.3em .1em;border-right:1px solid rgba(196,151,90,.08);}
+.f-st:last-child{border-right:none;}
+.f-sn{font-family:Georgia,serif;font-size:1.5em;color:#c4975a;line-height:1;}
+.f-sl{font-size:.55em;letter-spacing:.07em;text-transform:uppercase;color:rgba(242,234,224,.26);margin-top:.1em;}
+
+/* ═══════════════════════════════════════
+   СМОЛИН — site content
+═══════════════════════════════════════ */
+.smolin-site{position:relative;width:100%;height:100%;overflow:hidden;background:#261a0e;font-size:10px;}
+.bscreen .smolin-site{font-size:10px;}
+.t-screen .smolin-site{font-size:7px;}
+.p-screen .smolin-site{font-size:5.5px;}
+
+/* Differentiated video — darker, slightly cooler hue */
+.smolin-site video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8) hue-rotate(-15deg) saturate(1.3) contrast(1.06);}
+.s-ov{position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to top,rgba(4,2,0,.92) 0%,rgba(4,2,0,.52) 30%,rgba(4,2,0,.12) 58%,transparent 85%),
+             linear-gradient(135deg,rgba(28,18,4,.5) 0%,transparent 55%);}
+.s-ui{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;}
+.s-nav{padding:.6em .8em;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(200,140,28,.1);}
+.s-logo{font-family:Georgia,serif;font-size:1em;color:rgba(230,210,168,.88);}
+.s-logo em{font-style:italic;color:#e0aa2a;}
+.s-navcta{font-size:.7em;background:linear-gradient(90deg,#c88c1c,#e0aa2a,#c88c1c);background-size:200% auto;animation:shimmer 3.5s linear infinite;color:#080500;padding:.2em .5em;border-radius:20px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;}
+.s-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:.6em .8em;}
+.s-dotrow{display:flex;align-items:center;gap:.35em;margin-bottom:.4em;}
+.s-dot{width:.55em;height:.55em;border-radius:50%;background:#c88c1c;animation:dotBlink 2.5s ease-in-out infinite;flex-shrink:0;}
+.s-dtxt{font-size:.7em;letter-spacing:.14em;color:rgba(230,210,168,.42);text-transform:uppercase;}
+.s-h1{font-family:Georgia,serif;font-size:2.2em;font-weight:400;color:rgba(230,210,168,.97);line-height:1.2;margin-bottom:.3em;}
+.s-h1 em{font-style:italic;color:#e0aa2a;}
+.s-sub{font-size:.7em;color:rgba(230,210,168,.35);line-height:1.6;margin-bottom:.4em;}
+.s-cta{display:inline-flex;background:linear-gradient(90deg,#c88c1c,#e0aa2a,#c88c1c);background-size:200% auto;animation:shimmer 3.5s linear infinite;color:#050300;font-size:.7em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3em .7em;border-radius:20px;margin-bottom:.4em;}
+.s-chips{display:flex;flex-wrap:wrap;gap:.2em;}
+.s-chip{background:rgba(255,255,255,.06);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.13);border-radius:50px;color:rgba(255,255,255,.62);padding:.15em .5em;font-size:.6em;letter-spacing:.02em;}
+
+/* ═══════════════════════════════════════
+   MINISTRY — site content
+═══════════════════════════════════════ */
+.min-site{position:relative;width:100%;height:100%;overflow:hidden;background:#020804;font-size:10px;}
+.bscreen .min-site{font-size:10px;}
+.t-screen .min-site{font-size:7px;}
+.p-screen .min-site{font-size:5.5px;}
+
+.m-car{position:absolute;inset:0;}
+.m-sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;}
+.m-sl:nth-child(1){animation:carouselFade 16s ease-in-out 0s infinite;background-image:url('assets/plant-4.png');}
+.m-sl:nth-child(2){animation:carouselFade 16s ease-in-out 4s infinite;background-image:url('assets/plant-1.png');}
+.m-sl:nth-child(3){animation:carouselFade 16s ease-in-out 8s infinite;background-image:url('assets/plant-2.png');}
+.m-sl:nth-child(4){animation:carouselFade 16s ease-in-out 12s infinite;background-image:url('assets/plant-3.png');}
+.m-ov{position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to top,rgba(2,8,4,.94) 0%,rgba(2,8,4,.56) 28%,rgba(2,8,4,.2) 54%,rgba(2,8,4,.04) 84%),
+             linear-gradient(to right,rgba(2,8,4,.28) 0%,transparent 48%);}
+.m-scan{position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.038) 2px,rgba(0,0,0,.038) 3px);animation:scanScroll .12s linear infinite;background-size:100% 3px;pointer-events:none;}
+.m-beam{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(60,160,90,.42),transparent);z-index:3;animation:hudScan 2.5s linear infinite;}
+.m-ui{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;}
+.m-nav{padding:.5em .7em;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(60,160,90,.12);}
+.m-logowrap{display:flex;align-items:center;gap:.4em;}
+.m-ico{width:1.1em;height:1.1em;border:1px solid rgba(60,160,90,.42);border-radius:1px;display:flex;align-items:center;justify-content:center;}
+.m-icodot{width:40%;height:40%;border-radius:50%;background:rgba(60,160,90,.9);}
+.m-ltxt{font-size:.85em;color:rgba(143,203,160,.8);letter-spacing:.1em;text-transform:uppercase;}
+.m-status{display:flex;align-items:center;gap:.35em;}
+.m-ldot{width:.6em;height:.6em;border-radius:50%;background:#3ca05a;animation:livePulse 1.5s ease-in-out infinite;flex-shrink:0;}
+.m-stxt{font-size:.65em;letter-spacing:.11em;text-transform:uppercase;color:rgba(143,203,160,.38);}
+.m-hud{margin:.25em .6em;flex-shrink:0;border:1px solid rgba(60,160,90,.17);border-radius:2px;padding:.35em .5em;background:rgba(0,0,0,.42);}
+.m-hudt{font-size:.65em;letter-spacing:.08em;color:rgba(143,203,160,.52);text-transform:uppercase;margin-bottom:.2em;}
+.m-bars{display:flex;gap:.12em;align-items:flex-end;height:1.8em;}
+.mb{flex:1;border-radius:1px;background:rgba(60,160,90,.32);}
+.mb:nth-child(1){animation:barA 1.9s ease-in-out infinite;}
+.mb:nth-child(2){animation:barB 1.6s ease-in-out .1s infinite;}
+.mb:nth-child(3){animation:barC 2.1s ease-in-out infinite;}
+.mb:nth-child(4){animation:barD 1.7s ease-in-out .2s infinite;}
+.mb:nth-child(5){animation:barE 2.3s ease-in-out .1s infinite;}
+.mb:nth-child(6){animation:barA 1.8s ease-in-out .3s infinite;}
+.mb:nth-child(7){animation:barB 2.0s ease-in-out infinite;}
+.mb:nth-child(8){animation:barC 1.9s ease-in-out .2s infinite;}
+.mb:nth-child(9){animation:barD 2.2s ease-in-out .1s infinite;}
+.mb:nth-child(10){animation:barE 1.7s ease-in-out .3s infinite;}
+.mb:nth-child(11){animation:barA 2.0s ease-in-out infinite;}
+.mb:nth-child(12){animation:barB 1.8s ease-in-out .2s infinite;}
+.m-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:.5em .7em;}
+.m-stamp{border:1px solid rgba(60,160,90,.17);padding:.15em .5em;font-size:.6em;letter-spacing:.14em;color:rgba(60,160,90,.27);text-transform:uppercase;margin-bottom:.35em;display:inline-block;animation:classified 4s ease-in-out infinite;}
+.m-h1{font-family:Georgia,serif;font-size:2.2em;font-weight:300;color:rgba(143,203,160,.97);line-height:1.12;margin-bottom:.2em;}
+.m-h1 span{color:#4ab870;}
+.m-sub{font-size:.65em;color:rgba(143,203,160,.3);line-height:1.5;margin-bottom:.4em;}
+.m-ctas{display:flex;gap:.4em;}
+.m-btn{background:rgba(60,160,90,.1);border:1px solid rgba(60,160,90,.27);color:#4ab870;font-size:.65em;letter-spacing:.09em;text-transform:uppercase;padding:.25em .55em;border-radius:2px;}
+.m-dotsrow{display:flex;gap:.2em;margin-top:.35em;}
+.m-di{height:2px;border-radius:1px;background:rgba(60,160,90,.22);}
+.m-di.a{background:rgba(60,160,90,.62);}
+
+/* ═══ FOOTER ═══ */
+.footer{height:58px;flex-shrink:0;border-top:1px solid rgba(255,255,255,.07);background:rgba(4,4,8,.97);display:flex;align-items:center;padding:0 28px;gap:18px;}
+.ft-l{flex:1;}
+.ft-h{font-family:Georgia,serif;font-size:15.5px;font-weight:400;color:rgba(255,255,255,.88);}
+.ft-h em{font-style:italic;color:#c4975a;}
+.ft-sub{font-size:7.5px;color:rgba(255,255,255,.22);margin-top:2px;letter-spacing:.04em;}
+.ft-div{width:1px;height:28px;background:rgba(255,255,255,.1);}
+.ft-cta{text-align:right;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.26);line-height:1.65;}
+.ft-cta strong{display:block;color:#c4975a;font-size:9.5px;font-weight:500;}
+.ft-btn{background:linear-gradient(90deg,#c4975a,#d8b070,#c4975a);background-size:200% auto;animation:shimmer 3s linear infinite;color:#06060c;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:10px 20px;border-radius:3px;white-space:nowrap;box-shadow:0 4px 18px rgba(196,151,90,.3);}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="root">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-badge">Портфолио</div>
+  <div class="hdr-title">Разработка сайтов — <em>три работы</em></div>
+  <div class="hdr-sep"></div>
+  <div class="hdr-nav">
+    <a href="http://localhost:4011/" target="_blank" class="hdr-btn bf"><div class="hdr-btn-dot"></div>FORMA — ремонт</a>
+    <a href="http://localhost:4010/" target="_blank" class="hdr-btn bs"><div class="hdr-btn-dot"></div>Смолин — банкротство</a>
+    <a href="http://localhost:4012/" target="_blank" class="hdr-btn bm"><div class="hdr-btn-dot"></div>Ministry of Growth</a>
+  </div>
+</div>
+
+<!-- COLUMNS -->
+<div class="cols">
+
+<!-- ██ COL 1: FORMA -->
+<div class="col">
+  <div class="col-num">01</div>
+  <div class="col-hd"><span class="col-n">01</span><div class="col-line"></div><span class="col-tech">HTML · CSS · JS · Video</span></div>
+  <div class="col-name">FORMA — <em>Ремонт под ключ</em></div>
+  <div class="col-tags"><span class="col-tag">Лендинг</span><span class="col-tag">Видео-герой</span><span class="col-tag">Адаптив</span></div>
+  <div class="dev-area">
+
+    <div class="laptop">
+      <div class="laptop-screen">
+        <div class="bbar"><div class="bd bdr"></div><div class="bd bdy"></div><div class="bd bdg"></div><div class="burl"><span>forma-remont.ru</span></div></div>
+        <div class="bscreen">
+          <div class="forma-site">
+            <video autoplay muted loop playsinline><source src="assets/hero.mp4" type="video/mp4"></video>
+            <div class="f-ov"></div>
+            <div class="f-ui">
+              <div class="f-nav"><div class="f-logo">F O R M A</div><div class="f-navlinks"><span class="f-nl">Услуги</span><span class="f-nl">Проекты</span><span class="f-nl">Контакты</span><span class="f-ncta">Получить расчёт</span></div></div>
+              <div class="f-body">
+                <div class="f-pretag">Ремонт под ключ · Москва · С 2016 года</div>
+                <div class="f-h1">Ваш ремонт —<br><em>каким он должен быть</em></div>
+                <div class="f-sub">Фиксированная смета. Чёткие сроки.<br>Авторский надзор на каждом этапе.</div>
+                <div class="f-cta">Получить расчёт →</div>
+              </div>
+              <div class="f-stats">
+                <div class="f-st"><div class="f-sn">200+</div><div class="f-sl">объектов</div></div>
+                <div class="f-st"><div class="f-sn">8 лет</div><div class="f-sl">рынок</div></div>
+                <div class="f-st"><div class="f-sn">100%</div><div class="f-sl">договор</div></div>
+                <div class="f-st"><div class="f-sn">2 года</div><div class="f-sl">гарантия</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="laptop-base"><div class="trackpad"></div></div>
+      <div class="dev-lbl">Ноутбук</div>
+    </div>
+
+    <div class="dev-bottom">
+      <div class="tablet-wrap">
+        <div class="tablet">
+          <div class="t-top"><div class="t-cam"></div></div>
+          <div class="t-screen">
+            <div class="forma-site">
+              <div class="f-bg"></div>
+              <div class="f-ov"></div>
+              <div class="f-ui">
+                <div class="f-nav"><div class="f-logo">F O R M A</div><div class="f-navlinks"><span class="f-ncta">Расчёт</span></div></div>
+                <div class="f-body">
+                  <div class="f-pretag">Ремонт · С 2016</div>
+                  <div class="f-h1">Ваш ремонт —<br><em>каким он должен быть</em></div>
+                  <div class="f-sub">Фиксированная смета. Авторский надзор.</div>
+                  <div class="f-cta">Расчёт →</div>
+                </div>
+                <div class="f-stats"><div class="f-st"><div class="f-sn">200+</div></div><div class="f-st"><div class="f-sn">8 лет</div></div><div class="f-st"><div class="f-sn">100%</div></div><div class="f-st"><div class="f-sn">2 г.</div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="t-bot"><div class="t-btn"></div></div>
+        </div>
+        <div class="dev-lbl">Планшет</div>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="p-notch"><div class="p-pill"></div></div>
+          <div class="p-screen">
+            <div class="forma-site">
+              <div class="f-bg"></div>
+              <div class="f-ov"></div>
+              <div class="f-ui">
+                <div class="f-nav"><div class="f-logo">FORMA</div></div>
+                <div class="f-body">
+                  <div class="f-h1">Ваш ремонт —<br><em>каким</em></div>
+                  <div class="f-cta">Расчёт →</div>
+                </div>
+                <div class="f-stats"><div class="f-st"><div class="f-sn">200+</div></div><div class="f-st"><div class="f-sn">8 л.</div></div><div class="f-st"><div class="f-sn">2 г.</div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="p-home"><div class="p-bar"></div></div>
+        </div>
+        <div class="dev-lbl">Мобайл</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ██ COL 2: СМОЛИН -->
+<div class="col">
+  <div class="col-num">02</div>
+  <div class="col-hd"><span class="col-n">02</span><div class="col-line"></div><span class="col-tech">HTML · CSS · JS · Video</span></div>
+  <div class="col-name">Смолин — <em>Банкротство физлиц</em></div>
+  <div class="col-tags"><span class="col-tag">Юридический лендинг</span><span class="col-tag">127-ФЗ</span><span class="col-tag">SEO</span></div>
+  <div class="dev-area">
+
+    <div class="laptop">
+      <div class="laptop-screen">
+        <div class="bbar"><div class="bd bdr"></div><div class="bd bdy"></div><div class="bd bdg"></div><div class="burl"><span>smolin-bankrot.ru</span></div></div>
+        <div class="bscreen">
+          <div class="smolin-site">
+            <video autoplay muted loop playsinline><source src="assets/hero.mp4" type="video/mp4"></video>
+            <div class="s-ov"></div>
+            <div class="s-ui">
+              <div class="s-nav"><div class="s-logo">«Смолин <em>без партнёров</em>»</div><div class="s-navcta">Узнать о банкротстве</div></div>
+              <div class="s-body">
+                <div class="s-dotrow"><div class="s-dot"></div><div class="s-dtxt">Банкротство физических лиц</div></div>
+                <div class="s-h1">Выйти из долгов —<br><em>законно и достойно</em></div>
+                <div class="s-sub">Полное юридическое сопровождение по 127-ФЗ.<br>Юристы и финансовые управляющие в штате.</div>
+                <div class="s-cta">Узнать, подходит ли мне банкротство →</div>
+                <div class="s-chips">
+                  <span class="s-chip">Специализация на банкротстве</span>
+                  <span class="s-chip">Юристы в штате</span>
+                  <span class="s-chip">Гарантия в договоре</span>
+                  <span class="s-chip">По всей России</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="laptop-base"><div class="trackpad"></div></div>
+      <div class="dev-lbl">Ноутбук</div>
+    </div>
+
+    <div class="dev-bottom">
+      <div class="tablet-wrap">
+        <div class="tablet">
+          <div class="t-top"><div class="t-cam"></div></div>
+          <div class="t-screen">
+            <div class="smolin-site">
+              <video autoplay muted loop playsinline><source src="assets/hero.mp4" type="video/mp4"></video>
+              <div class="s-ov"></div>
+              <div class="s-ui">
+                <div class="s-nav"><div class="s-logo">«Смолин <em>б/п</em>»</div><div class="s-navcta">Узнать</div></div>
+                <div class="s-body">
+                  <div class="s-dotrow"><div class="s-dot"></div><div class="s-dtxt">Банкротство физлиц</div></div>
+                  <div class="s-h1">Выйти из долгов —<br><em>законно и достойно</em></div>
+                  <div class="s-sub">Полное сопровождение. Без предоплаты.</div>
+                  <div class="s-cta">Узнать о банкротстве →</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="t-bot"><div class="t-btn"></div></div>
+        </div>
+        <div class="dev-lbl">Планшет</div>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="p-notch"><div class="p-pill"></div></div>
+          <div class="p-screen">
+            <div class="smolin-site">
+              <video autoplay muted loop playsinline><source src="assets/hero.mp4" type="video/mp4"></video>
+              <div class="s-ov"></div>
+              <div class="s-ui">
+                <div class="s-nav"><div class="s-logo">«Смолин»</div></div>
+                <div class="s-body">
+                  <div class="s-dotrow"><div class="s-dot"></div><div class="s-dtxt">Банкротство</div></div>
+                  <div class="s-h1">Выйти<br>из долгов</div>
+                  <div class="s-cta">Узнать →</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-home"><div class="p-bar"></div></div>
+        </div>
+        <div class="dev-lbl">Мобайл</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ██ COL 3: MINISTRY -->
+<div class="col">
+  <div class="col-num">03</div>
+  <div class="col-hd"><span class="col-n">03</span><div class="col-line"></div><span class="col-tech">Next.js · React · API</span></div>
+  <div class="col-name">Ministry <em>of Growth</em></div>
+  <div class="col-tags"><span class="col-tag">Full-stack App</span><span class="col-tag">Карусель</span><span class="col-tag">API</span></div>
+  <div class="dev-area">
+
+    <div class="laptop">
+      <div class="laptop-screen">
+        <div class="bbar"><div class="bd bdr"></div><div class="bd bdy"></div><div class="bd bdg"></div><div class="burl"><span>ministry-of-growth.vercel.app</span></div></div>
+        <div class="bscreen">
+          <div class="min-site">
+            <div class="m-car"><div class="m-sl"></div><div class="m-sl"></div><div class="m-sl"></div><div class="m-sl"></div></div>
+            <div class="m-ov"></div><div class="m-scan"></div><div class="m-beam"></div>
+            <div class="m-ui">
+              <div class="m-nav">
+                <div class="m-logowrap"><div class="m-ico"><div class="m-icodot"></div></div><span class="m-ltxt">Ministry of Growth</span></div>
+                <div class="m-status"><div class="m-ldot"></div><span class="m-stxt">Мониторинг активен</span></div>
+              </div>
+              <div class="m-hud">
+                <div class="m-hudt">● Live — Объект №041 · «DRAGON» / Class B · <span class="clk">00:00:00 UTC</span></div>
+                <div class="m-bars"><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div></div>
+              </div>
+              <div class="m-body">
+                <div class="m-stamp">TOP SECRET // BOTANICA // NOFORN</div>
+                <div class="m-h1"><span>Ministry</span><br>of Growth</div>
+                <div class="m-sub">Bureau of International Botanical Security<br>Официальный портал мониторинга объектов</div>
+                <div class="m-ctas"><div class="m-btn">Досье объектов</div><div class="m-btn">Регистрация</div></div>
+                <div class="m-dotsrow"><div class="m-di a" style="flex:2;"></div><div class="m-di" style="flex:1;"></div><div class="m-di" style="flex:1;"></div><div class="m-di" style="flex:1;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="laptop-base"><div class="trackpad"></div></div>
+      <div class="dev-lbl">Ноутбук</div>
+    </div>
+
+    <div class="dev-bottom">
+      <div class="tablet-wrap">
+        <div class="tablet">
+          <div class="t-top"><div class="t-cam"></div></div>
+          <div class="t-screen">
+            <div class="min-site">
+              <div class="m-car"><div class="m-sl"></div><div class="m-sl"></div><div class="m-sl"></div><div class="m-sl"></div></div>
+              <div class="m-ov"></div><div class="m-scan"></div><div class="m-beam"></div>
+              <div class="m-ui">
+                <div class="m-nav">
+                  <div class="m-logowrap"><div class="m-ico"><div class="m-icodot"></div></div><span class="m-ltxt">Ministry</span></div>
+                  <div class="m-status"><div class="m-ldot"></div></div>
+                </div>
+                <div class="m-hud">
+                  <div class="m-hudt">● Live — DRAGON / Class B</div>
+                  <div class="m-bars"><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div></div>
+                </div>
+                <div class="m-body">
+                  <div class="m-stamp">TOP SECRET // BOTANICA</div>
+                  <div class="m-h1"><span>Ministry</span><br>of Growth</div>
+                  <div class="m-sub">Портал мониторинга</div>
+                  <div class="m-ctas"><div class="m-btn">Досье</div><div class="m-btn">Войти</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="t-bot"><div class="t-btn"></div></div>
+        </div>
+        <div class="dev-lbl">Планшет</div>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="p-notch"><div class="p-pill"></div></div>
+          <div class="p-screen">
+            <div class="min-site">
+              <div class="m-car"><div class="m-sl"></div><div class="m-sl"></div><div class="m-sl"></div><div class="m-sl"></div></div>
+              <div class="m-ov"></div><div class="m-scan"></div><div class="m-beam"></div>
+              <div class="m-ui">
+                <div class="m-nav">
+                  <div class="m-logowrap"><div class="m-ico"><div class="m-icodot"></div></div></div>
+                  <div class="m-status"><div class="m-ldot"></div></div>
+                </div>
+                <div class="m-hud">
+                  <div class="m-hudt">● DRAGON</div>
+                  <div class="m-bars"><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div></div>
+                </div>
+                <div class="m-body">
+                  <div class="m-h1"><span>Ministry</span><br>of Growth</div>
+                  <div class="m-ctas"><div class="m-btn">Досье</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-home"><div class="p-bar"></div></div>
+        </div>
+        <div class="dev-lbl">Мобайл</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /cols -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="ft-l">
+    <div class="ft-h">Лендинги под ключ — <em>без шаблонов</em>, с нуля, под ваш бизнес</div>
+    <div class="ft-sub">Уникальный дизайн · Видео-фон · Адаптивная вёрстка · Анимации · Фиксированные сроки</div>
+  </div>
+  <div class="ft-div"></div>
+  <div class="ft-cta">Смотрите примеры выше<br><strong>Напишите — обсудим ваш проект</strong></div>
+  <div class="ft-btn">Написать →</div>
+</div>
+
+</div><!-- /root -->
+<script>
+function tick(){
+  const t=new Date();
+  const s=[t.getUTCHours(),t.getUTCMinutes(),t.getUTCSeconds()].map(n=>String(n).padStart(2,'0')).join(':');
+  document.querySelectorAll('.clk').forEach(el=>el.textContent=s+' UTC');
+}
+tick();setInterval(tick,1000);
+let ci=0;
+setInterval(()=>{
+  document.querySelectorAll('.m-dotsrow').forEach(row=>{
+    Array.from(row.children).forEach(d=>d.classList.remove('a'));
+    const next=row.children[ci];if(next)next.classList.add('a');
+  });
+  ci=(ci+1)%4;
+},4000);
+</script>
+</body>
+</html>
